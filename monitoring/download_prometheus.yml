@@ -5,10 +5,32 @@
      url: "{{ prom_url }}"
      dest: /home/ubuntu/prometheus.tar.gz
 
-- name: Download Grafana
+
+- name: Install required dependencies for Grafana
+  apt:
+    name:
+     - adduser
+     - libfontconfig1
+     - musl
+    state: present
+    update_cache: true
+
+- name: Download Grafana .deb package
   get_url:
-     url: "{{ grafana_url }}"
-     dest: /home/ubuntu/grafana.tar.gz
+    url: "https://dl.grafana.com/grafana-enterprise/release/12.4.1/grafana-enterprise_12.4.1_22846628243_linux_amd64.deb"
+    dest: "/tmp/grafana-enterprise.deb"
+    mode: '0644'
+
+- name: Install Grafana from .deb file
+  apt:
+    deb: "/tmp/grafana-enterprise.deb"
+    state: present
+
+- name: Start and enable Grafana service
+  systemd:
+    name: grafana-server
+    state: started
+    enabled: true
 
 - name: Download Alert Manager
   get_url:
@@ -23,12 +45,6 @@
 - name: Install Prometheus
   unarchive:
     src: /home/ubuntu/prometheus.tar.gz
-    dest: /home/ubuntu
-    remote_src: yes
-
-- name: Install Grafana
-  unarchive:
-    src: /home/ubuntu/grafana.tar.gz
     dest: /home/ubuntu
     remote_src: yes
 
