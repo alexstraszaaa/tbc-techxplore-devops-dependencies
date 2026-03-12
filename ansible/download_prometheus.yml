@@ -8,8 +8,8 @@
 - name: Download Grafana
   get_url:
      url: "{{ grafana_url }}"
-     dest: /home/ubuntu/grafana.zip
-
+     dest: /home/ubuntu/grafana.tar.gz
+     
 - name: Download Alert Manager
   get_url:
     url: "{{ alert_url }}"
@@ -28,7 +28,7 @@
 
 - name: Install Grafana
   unarchive:
-    src: /home/ubuntu/grafana.zip
+    src: /home/ubuntu/grafana.tar.gz
     dest: /home/ubuntu
     remote_src: yes
 
