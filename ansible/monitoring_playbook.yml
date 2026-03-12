@@ -1,6 +1,7 @@
 ---
 
 - name: Install packages on target hosts
+  hosts: localhost
   become: yes
   connection: local
   tasks:
