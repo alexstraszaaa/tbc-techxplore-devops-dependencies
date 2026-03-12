@@ -30,7 +30,7 @@
 
 - name: Send binary file
   copy:
-    src: /home/ubuntu/node_exporter-1.9.1.linux-amd64/node_exporter
+    src: /home/ubuntu/node_exporter-1.10.2.linux-amd64/node_exporter
     dest: /usr/bin/node_exporter
     remote_src: yes
 
