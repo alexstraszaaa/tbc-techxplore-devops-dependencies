@@ -1,4 +1,10 @@
 ---
+- name: Create etc/prometheus
+  file:
+    path: /etc/prometheus
+    state: directory
+    present: yes
+
 
 - name: Generate Prometheus configuration from template
   template:
