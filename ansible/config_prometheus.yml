@@ -5,7 +5,6 @@
     state: directory
     present: yes
 
-
 - name: Generate Prometheus configuration from template
   template:
     src: prometheus_service.j2
