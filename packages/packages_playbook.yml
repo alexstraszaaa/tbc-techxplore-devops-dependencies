@@ -21,15 +21,17 @@
         groups: docker
         append: true 
 
+- name: Installing required packages
+  hosts: localhost
+  become: true
+  tasks:
+  - name: Download Terraform binary
+    get_url:
+      url: "https://releases.hashicorp.com/terraform-provider-aws/" 
+      dest: /tmp/terraform.zip
 
-  
-    - name: Download Terraform binary
-      get_url:
-        url: "https://releases.hashicorp.com/terraform-provider-aws/" 
-        dest: /tmp/terraform.zip
-
-    - name: Unzip the Terraform archive
-      unarchive:
-        src: /tmp/terraform.zip
-        dest: /usr/local/bin
-        remote_src: true
+  - name: Unzip the Terraform archive
+    unarchive:
+      src: /tmp/terraform.zip
+      dest: /usr/local/bin
+      remote_src: yes
