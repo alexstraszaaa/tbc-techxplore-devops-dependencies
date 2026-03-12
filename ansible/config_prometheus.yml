@@ -30,6 +30,14 @@
     owner: prometheus
     group: prometheus
 
+- name: Create etc/prometheus
+  file:
+    path: /etc/alertmanager
+    state: directory
+    mode: '0755'
+    owner: alertmanager
+    group: alertmanger
+
 - name: Generate Prometheus configuration from template
   template:
     src: prometheus_service.j2
