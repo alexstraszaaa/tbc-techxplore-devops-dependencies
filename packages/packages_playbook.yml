@@ -21,18 +21,22 @@
         groups: docker
         append: true 
 
-- name: Add HashiCorp GPG key
-  apt_key:
-    url: https://apt.releases.hashicorp.com
-    state: present
+- name: Installing required packages
+  hosts: all
+  become: true
+  tasks:
+  - name: Add HashiCorp GPG key
+    apt_key:
+      url: https://apt.releases.hashicorp.com
+      state: present
 
-- name: Add HashiCorp repository
-  apt_repository:
-    repo: "deb [arch=amd64] https://apt.releases.hashicorp.com {{ ansible_distribution_release }} main"
-    state: present
+  - name: Add HashiCorp repository
+    apt_repository:
+      repo: "deb [arch=amd64] https://apt.releases.hashicorp.com {{ ansible_distribution_release }} main"
+      state: present
 
-- name: Install Terraform
-  apt:
-    name: terraform
-    state: present
-    update_cache: yes
+  - name: Install Terraform
+    apt:
+      name: terraform
+      state: present
+      update_cache: yes
