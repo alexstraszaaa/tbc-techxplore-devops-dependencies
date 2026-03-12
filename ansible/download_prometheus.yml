@@ -15,11 +15,6 @@
     url: "{{ alert_url }}"
     dest: /home/ubuntu/alert.tar.gz
 
-- name: Download Node exporter
-  get_url:
-      url:  "{{ node_url }}"
-      dest: /home/ubuntu/node_exporter.tar.gz
-
 - name: Install Prometheus
   unarchive:
     src: /home/ubuntu/prometheus.tar.gz
@@ -37,10 +32,5 @@
     src: /home/ubuntu/alert.tar.gz
     dest: /home/ubuntu
 
-- name: Install Node exporter
-  unarchive:
-    src: /home/ubuntu/node_exporter.tar.gz
-    dest: /home/ubuntu
-    remote_src: yes
 
 
