@@ -18,19 +18,13 @@
 
 - name: Create user
   user:
-    name:
-    - node_exporter
-    - prometheus
-    - alertmanager
+    name: node_exporter
     state: present
     shell: /bin/false
 
 - name: Create Group
   group:
-    name:
-    - node_exporter
-    - prometheus
-    - alertmanager
+    name: node_exporter
     state: present
     system: yes
 
