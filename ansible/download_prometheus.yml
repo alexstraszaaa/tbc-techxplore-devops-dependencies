@@ -8,7 +8,7 @@
 - name: Download Grafana
   get_url:
      url: "{{ grafana_url }}"
-     dest: /home/ubuntu/grafana.tar.gz
+     dest: /home/ubuntu/grafana.zip
 
 - name: Download Alert Manager
   get_url:
