@@ -37,8 +37,7 @@
     owner: prometheus
     group: prometheus
     mode: '0644'
-  notify: restart prometheus
-
+  
 - name: Deploy Alertmanager configuration
   template:
     src: alert_manager.j2
@@ -46,7 +45,7 @@
     owner: alertmanager
     group: alertmanager
     mode: '0640'
-  notify: reload alertmanager
+  
 
 - name: Create Prometheus rules directory
   ansible.builtin.file:
@@ -57,15 +56,32 @@
 
 - name: Generate Alert Rules file
   template:
-    src: node_alerts.yml.j2
+    src: alert.yml.j2
     dest: /etc/prometheus/rules/node_alerts.yml
     owner: prometheus
     group: prometheus
-  notify: reload prometheus
+  
 
 - name: Generate Main Prometheus Config
   template:
     src: prometheus.yml.j2
     dest: /etc/prometheus/prometheus.yml
-  notify: reload prometheus
+  
 
+- name: Restart Prometheus service
+  systemd:
+    name: prometheus
+    state: restarted
+    daemon_reload: yes
+
+- name: Restart node exporter service
+  systemd:
+    name: node_exporter
+    state: restarted
+    daemon_reload: yes
+
+- name: Restart AlertManager service
+  systemd:
+    name: alertmanager
+    state: restarted
+    daemon_reload: yes
