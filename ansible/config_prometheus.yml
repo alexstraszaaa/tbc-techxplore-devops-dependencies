@@ -1,22 +1,27 @@
 ---
-- name: Create user
-  user:
-    name:
-    - node_exporter
-    - prometheus
-    - alertmanager
-    state: present
-    shell: /bin/false
-
-- name: Create Group
-  group:
-    name:
-    - node_exporter
-    - prometheus
-    - alertmanager
+- name: Create Groups
+  ansible.builtin.group:
+    name: "{{ item }}"
     state: present
     system: yes
-    
+  loop:
+    - node_exporter
+    - prometheus
+    - alertmanager
+
+- name: Create Users
+  ansible.builtin.user:
+    name: "{{ item }}"
+    group: "{{ item }}" 
+    state: present
+    shell: /bin/false
+    system: yes
+    create_home: no
+  loop:
+    - node_exporter
+    - prometheus
+    - alertmanager
+
 - name: Create etc/prometheus
   file:
     path: /etc/prometheus
