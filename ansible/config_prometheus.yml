@@ -1,6 +1,6 @@
 ---
 - name: Create Groups
-  ansible.builtin.group:
+  group:
     name: "{{ item }}"
     state: present
     system: yes
@@ -10,7 +10,7 @@
     - alertmanager
 
 - name: Create Users
-  ansible.builtin.user:
+  user:
     name: "{{ item }}"
     group: "{{ item }}" 
     state: present
@@ -68,7 +68,31 @@
     dest: /etc/prometheus/rules/node_alerts.yml
     owner: prometheus
     group: prometheus
-  
+  remote_src: yes
+
+- name: Moving node_exporter to /usr/bin
+  copy:
+    src: "/home/ubuntu/node_exporter-1.10.2.linux-amd64/node_exporter"
+    dest: "/usr/bin/node_exporter"
+    owner: node_exporter
+    group: node_exporter
+    mode: '0755'
+
+- name: Moving prometheus to /usr/bin
+  copy:
+    src: "/home/ubuntu/prometheus-3.5.1.linux-amd64/prometheus
+    dest: "/usr/bin/prometheus"
+    owner: prometheus
+    group: prometheus
+    mode: '0755'
+
+- name: Moving alertmanager to /usr/bin
+  copy:
+    src: "/home/ubuntu/alertmanager-0.31.1.linux-amd64/alertmanager"
+    dest: "/usr/bin/alertmanager"
+    owner: alertmanager
+    group: alertmanager
+    mode: '0755'
 
 - name: Generate Main Prometheus Config
   template:
@@ -93,3 +117,4 @@
     name: alertmanager
     state: restarted
     daemon_reload: yes
+
