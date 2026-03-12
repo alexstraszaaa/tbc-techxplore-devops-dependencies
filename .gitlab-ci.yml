@@ -7,4 +7,4 @@ deploy_monitoring:
     - exec 
   script:
     - export ANSIBLE_HOST_KEY_CHECKING=False
-    - ansible-playbook -i ansible/inventory.ini ansible/monitoring_playbook.yml --private-key /home/gitlab-runner/.ssh/id_rsa
+    - ansible-playbook -i monitoring/inventory.ini monitoring/monitoring_playbook.yml --private-key /home/gitlab-runner/.ssh/id_rsa
