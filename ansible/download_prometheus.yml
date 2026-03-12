@@ -28,7 +28,7 @@
 
 - name: Install Grafana
   unarchive:
-    src: /home/ubuntu/grafana.tar.gz
+    src: /home/ubuntu/grafana.zip
     dest: /home/ubuntu
     remote_src: yes
 
