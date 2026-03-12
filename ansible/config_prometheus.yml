@@ -1,4 +1,22 @@
 ---
+- name: Create user
+  user:
+    name:
+    - node_exporter
+    - prometheus
+    - alertmanager
+    state: present
+    shell: /bin/false
+
+- name: Create Group
+  group:
+    name:
+    - node_exporter
+    - prometheus
+    - alertmanager
+    state: present
+    system: yes
+    
 - name: Create etc/prometheus
   file:
     path: /etc/prometheus
@@ -46,20 +64,3 @@
     dest: /etc/prometheus/prometheus.yml
   notify: reload prometheus
 
-- name: Create user
-  user:
-    name:
-    - node_exporter
-    - prometheus
-    - alertmanager
-    state: present
-    shell: /bin/false
-
-- name: Create Group
-  group:
-    name:
-    - node_exporter
-    - prometheus
-    - alertmanager
-    state: present
-    system: yes
