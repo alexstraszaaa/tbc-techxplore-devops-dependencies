@@ -17,6 +17,8 @@
       include_tasks: download_prometheus.yml
     - name: config
       include_tasks: config_prometheus.yml
+    - name: restart systemd
+      include_tasks: services.yml
 
 - name: Setup Remote Nodes
   hosts: remote_nodes

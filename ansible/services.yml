@@ -1,0 +1,52 @@
+---
+
+- name: Creating Prometheus Systemd
+  templates:
+    src: prometheus_service.j2
+    dest: /etc/systemd/system/prometheus.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: reload systemd
+
+
+- name: Start and enable Prometheus service
+  systemd:
+    name: prometheus
+    state: started
+    enabled: true
+    daemon_reload: true  
+  
+- name: Creating Node Exporter Systemd
+  templates:
+    src: node_exporter.j2
+    dest: /etc/systemd/system/node_exporter.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: reload systemd
+
+- name: Start and enable node exporter service
+  systemd:
+    name: node_exporter
+    state: started
+    enabled: true
+    daemon_reload: true  
+  
+- name: Creating alertmanager Systemd
+  templates:
+    src: alert_manager.j2
+    dest: /etc/systemd/system/alertmanager.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: reload systemd
+
+
+- name: Start and enable alertmanager service
+  systemd:
+    name: alertmanager
+    state: started
+    enabled: true
+    daemon_reload: true  
+  

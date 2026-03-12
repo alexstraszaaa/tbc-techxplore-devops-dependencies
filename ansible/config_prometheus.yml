@@ -103,22 +103,3 @@
     src: prometheus.yml.j2
     dest: /etc/prometheus/prometheus.yml
   
-
-- name: Restart Prometheus service
-  systemd:
-    name: prometheus
-    state: restarted
-    daemon_reload: yes
-
-- name: Restart node exporter service
-  systemd:
-    name: node_exporter
-    state: restarted
-    daemon_reload: yes
-
-- name: Restart AlertManager service
-  systemd:
-    name: alertmanager
-    state: restarted
-    daemon_reload: yes
-
