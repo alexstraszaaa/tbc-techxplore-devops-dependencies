@@ -3,7 +3,9 @@
   file:
     path: /etc/prometheus
     state: directory
-    present: yes
+    mode: '0755'
+    owner: prometheus
+    group: prometheus
 
 - name: Generate Prometheus configuration from template
   template:
