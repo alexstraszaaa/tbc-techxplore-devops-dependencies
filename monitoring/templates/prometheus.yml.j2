@@ -5,10 +5,10 @@ global:
 scrape_configs:
   - job_name: "prometheus"
     static_configs:
-      - targets: ["localhost"]
+      - targets: ["10.0.3.235"]
   - job_name: "ubuntu_server"
     static_configs:
-      - targets: ["$test_server"]
+      - targets: ["10.0.2.98"]
 
 rule_files:
   - "rules/*.yml"

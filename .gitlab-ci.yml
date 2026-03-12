@@ -1,5 +1,5 @@
 stages:
-  - deploy_monitoring
+#  - deploy_monitoring
   - deploy_packges
 
 deploy_monitoring:
