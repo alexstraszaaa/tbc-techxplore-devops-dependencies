@@ -40,6 +40,7 @@
     path: /usr/bin/node_exporter
     owner: node_exporter
     group: node_exporter
+    mode: "0755"
     state: file
 
 - name: Copy Node Exporter systemd service file
