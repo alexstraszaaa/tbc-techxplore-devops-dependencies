@@ -1,0 +1,16 @@
+#stages:
+#  - deploy
+
+#deploy_monitoring:
+#  stage: deploy
+#  tags:
+#    - executor  
+#  before_script:
+   
+#    - sudo apt-get update
+#    - sudo apt-get install -y software-properties-common
+#    - sudo add-apt-repository --yes --update ppa:ansible/ansible
+#    - sudo apt-get install -y ansible -y
+    
+#  script:
+#    - ansible-playbook -i inventory.ini ansible_playbook.yml
