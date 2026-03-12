@@ -1,8 +1,8 @@
 stages:
-  - deploy
+  - deploy_monitoring
 
 deploy_monitoring:
-  stage: deploy
+  stage: deploy_monitoring
   tags:
     - executor  
   before_script:
@@ -13,4 +13,5 @@ deploy_monitoring:
     - sudo apt-get install -y ansible -y
     
   script:
-    - ansible-playbook -i inventory.ini ansible_playbook.yml
+    - ansible-playbook -i inventory.ini monitoring_playbook.yml
+
