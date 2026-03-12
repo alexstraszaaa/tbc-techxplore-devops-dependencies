@@ -103,3 +103,7 @@
     src: prometheus.yml.j2
     dest: /etc/prometheus/prometheus.yml
   
+- name: Restart Prometheus
+  systemd:
+    name: prometheus
+    state: restarted
