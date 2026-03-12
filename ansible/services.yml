@@ -24,7 +24,6 @@
     owner: root
     group: root
     mode: '0644'
-  notify: reload systemd
 
 - name: Start and enable node exporter service
   systemd:
@@ -40,7 +39,7 @@
     owner: root
     group: root
     mode: '0644'
-  notify: reload systemd
+  
 
 
 - name: Start and enable alertmanager service
