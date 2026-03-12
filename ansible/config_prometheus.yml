@@ -68,7 +68,7 @@
     dest: /etc/prometheus/rules/node_alerts.yml
     owner: prometheus
     group: prometheus
-  remote_src: yes
+  
 
 - name: Moving node_exporter to /usr/bin
   copy:
