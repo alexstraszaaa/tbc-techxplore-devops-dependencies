@@ -9,7 +9,7 @@
   get_url:
      url: "{{ grafana_url }}"
      dest: /home/ubuntu/grafana.tar.gz
-     
+
 - name: Download Alert Manager
   get_url:
     url: "{{ alert_url }}"
@@ -36,6 +36,7 @@
   unarchive:
     src: /home/ubuntu/alert.tar.gz
     dest: /home/ubuntu
+    remote_src: yes
 
 - name: Install Node exporter
   unarchive:

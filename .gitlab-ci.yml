@@ -4,6 +4,6 @@ stages:
 deploy_monitoring:
   stage: deploy_monitoring
   tags:
-    - executor  
+    - exec 
   script:
     - ansible-playbook -i ansible/inventory.ini ansible/monitoring_playbook.yml
