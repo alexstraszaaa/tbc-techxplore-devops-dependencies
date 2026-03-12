@@ -81,7 +81,7 @@
 
 - name: Moving prometheus to /usr/bin
   copy:
-    src: "/home/ubuntu/prometheus-3.5.1.linux-amd64/prometheus
+    src: "/home/ubuntu/prometheus-3.5.1.linux-amd64/prometheus"
     dest: "/usr/bin/prometheus"
     owner: prometheus
     group: prometheus
