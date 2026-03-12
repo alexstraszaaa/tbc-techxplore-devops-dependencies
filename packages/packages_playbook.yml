@@ -22,21 +22,23 @@
         append: true 
 
 - name: Installing required packages
-  hosts: all
+  hosts: localhost
   become: true
   tasks:
-  - name: Add HashiCorp GPG key
-    apt_key:
-      url: https://apt.releases.hashicorp.com
-      state: present
+  - name: Download HashiCorp GPG key
+    get_url:
+      url: https://apt.releases.hashicorp.com/gpg
+      dest: /etc/apt/keyrings/hashicorp.asc
+      mode: '0644'
 
-  - name: Add HashiCorp repository
+  - name: Add HashiCorp Repository
     apt_repository:
-      repo: "deb [arch=amd64] https://apt.releases.hashicorp.com {{ ansible_distribution_release }} main"
+      repo: "deb [arch=amd64 signed-by=/etc/apt/keyrings/hashicorp.asc] https://apt.releases.hashicorp.com {{ ansible_distribution_release }} main"
       state: present
-
+      update_cache: yes
+  
   - name: Install Terraform
-    apt:
+    ansible.builtin.apt:
       name: terraform
       state: present
       update_cache: yes
