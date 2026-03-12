@@ -1,7 +1,7 @@
 ---
 
 - name: Creating Prometheus Systemd
-  templates:
+  template:
     src: prometheus_service.j2
     dest: /etc/systemd/system/prometheus.service
     owner: root
@@ -18,7 +18,7 @@
     daemon_reload: true  
   
 - name: Creating Node Exporter Systemd
-  templates:
+  template:
     src: node_exporter.j2
     dest: /etc/systemd/system/node_exporter.service
     owner: root
@@ -34,7 +34,7 @@
     daemon_reload: true  
   
 - name: Creating alertmanager Systemd
-  templates:
+  template:
     src: alert_manager.j2
     dest: /etc/systemd/system/alertmanager.service
     owner: root
