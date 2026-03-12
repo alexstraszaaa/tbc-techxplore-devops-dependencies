@@ -9,15 +9,6 @@
     mode: '0644'
   notify: restart prometheus
 
-- name: Copy Node Exporter systemd service file
-  template:
-    src: node_exporter.j2
-    dest: /etc/systemd/system/node_exporter.service
-    owner: root
-    group: root
-    mode: '0644'
-  notify: restart node_exporter
-
 - name: Deploy Alertmanager configuration
   template:
     src: alert_manager.j2
@@ -27,4 +18,24 @@
     mode: '0640'
   notify: reload alertmanager
 
+- name: Create Prometheus rules directory
+  ansible.builtin.file:
+    path: /etc/prometheus/rules
+    state: directory
+    owner: prometheus
+    group: prometheus
+
+- name: Generate Alert Rules file
+  template:
+    src: node_alerts.yml.j2
+    dest: /etc/prometheus/rules/node_alerts.yml
+    owner: prometheus
+    group: prometheus
+  notify: reload prometheus
+
+- name: Generate Main Prometheus Config
+  template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+  notify: reload prometheus
 

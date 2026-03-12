@@ -1,9 +1,8 @@
 ---
 
 - name: Install packages on target hosts
-  hosts: all
   become: yes
-
+  connection: local
   tasks:
   - name: Prometheus Setup
     block:
@@ -11,3 +10,13 @@
       include_tasks: download_prometheus.yml
     - name: config
       include_tasks: config_prometheus.yml
+
+- name: Setup Remote Nodes
+  hosts: remote_nodes
+  become: yes
+  tasks:
+  - name: Install Node Exporter
+    include_tasks: node_exporter.yml
+
+
+
