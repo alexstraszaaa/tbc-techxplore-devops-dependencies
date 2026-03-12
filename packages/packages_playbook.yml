@@ -29,7 +29,10 @@
     get_url:
       url: "https://releases.hashicorp.com/terraform-provider-aws/" 
       dest: /tmp/terraform.zip
-
+  - name: Ensure unzip is installed
+    package:
+      name: unzip
+      state: present
   - name: Unzip the Terraform archive
     unarchive:
       src: /tmp/terraform.zip
