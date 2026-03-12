@@ -6,4 +6,4 @@ deploy_monitoring:
   tags:
     - executor  
   script:
-    - /usr/bin/ansible-playbook -i ansible/inventory.ini ansible/monitoring_playbook.yml
+    - ansible-playbook -i ansible/inventory.ini ansible/monitoring_playbook.yml
