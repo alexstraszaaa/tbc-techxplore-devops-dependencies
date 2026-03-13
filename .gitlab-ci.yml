@@ -1,14 +1,14 @@
 stages:
-#  - deploy_monitoring
+  - deploy_monitoring
   - deploy_packges
 
-#deploy_monitoring:
-# stage: deploy_monitoring
-#  tags:
-#    - exec 
-#  script:
-#    - export ANSIBLE_HOST_KEY_CHECKING=False
-#    - ansible-playbook -i monitoring/inventory.ini monitoring/monitoring_playbook.yml --private-key /home/gitlab-runner/.ssh/id_rsa
+deploy_monitoring:
+ stage: deploy_monitoring
+  tags:
+    - exec 
+  script:
+    - export ANSIBLE_HOST_KEY_CHECKING=False
+    - ansible-playbook -i monitoring/inventory.ini monitoring/monitoring_playbook.yml --private-key /home/gitlab-runner/.ssh/id_rsa
 
 deploy_packages:
   stage: deploy_packges
