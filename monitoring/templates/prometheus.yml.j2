@@ -3,12 +3,28 @@ global:
   evaluation_interval: 1s
 
 scrape_configs:
-  - job_name: "prometheus"
+  - job_name: "runner-server"
     static_configs:
       - targets: ["10.0.3.235:9100"]
-  - job_name: "ubuntu_server"
+  - job_name: "frontend-prod-1a"
+    static_configs:
+      - targets: ["10.0.1.205:9100"]
+  - job_name: "frontend-prod-1b"
+    static_configs:
+      - targets: ["10.0.2.152:9100"]
+  - job_name: "backend-prod-1a"
+    static_configs:
+      - targets: ["10.0.1.115:9100"]
+  - job_name: "backend-prod-1b"
+    static_configs:
+      - targets: ["10.0.2.190:9100"]
+  - job_name: "backend-dev"
+    static_configs:
+      - targets: ["10.0.1.126:9100"]
+  - job_name: "frontend-dev"
     static_configs:
       - targets: ["10.0.2.98:9100"]
+
 
 rule_files:
   - "rules/*.yml"
