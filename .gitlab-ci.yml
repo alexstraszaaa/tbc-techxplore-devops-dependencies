@@ -3,7 +3,7 @@ stages:
   - deploy_packges
 
 deploy_monitoring:
- stage: deploy_monitoring
+  stage: deploy_monitoring
   tags:
     - exec 
   script:
