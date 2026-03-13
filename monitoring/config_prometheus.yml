@@ -64,7 +64,7 @@
 
 - name: Generate Alert Rules file
   template:
-    src: alert.yml.j2
+    src: alert_rules.j2
     dest: /etc/prometheus/rules/node_alerts.yml
     owner: prometheus
     group: prometheus
